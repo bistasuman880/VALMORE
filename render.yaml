@@ -1,0 +1,26 @@
+﻿# Render Blueprint - creates the Valmore web service.
+# Secrets marked "sync: false" are typed into the Render dashboard, never committed.
+services:
+  - type: web
+    name: valmore
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: ESEWA_ID
+        value: "9815304368"
+      - key: OWNER_EMAIL
+        value: bistasuman820@gmail.com
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: MAIL_WEBHOOK_URL
+        sync: false
+      - key: MAIL_SECRET
+        sync: false

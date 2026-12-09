@@ -1,0 +1,159 @@
+/* ============================================================
+   VALMORÉ — UI refresh: rounded corners, glass surfaces,
+   studio-render product cards, live 3D hero
+   (loaded last, overrides style.css + commerce.css)
+   ============================================================ */
+:root {
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-xl: 34px;
+  --r-pill: 999px;
+  --glass: rgba(20, 17, 12, 0.62);
+  --glass-line: rgba(201, 164, 92, 0.18);
+  --shadow-lg: 0 30px 80px rgba(0, 0, 0, .55);
+}
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--r-sm); }
+.btn--gold { box-shadow: 0 10px 30px rgba(201,164,92,.18), inset 0 1px 0 rgba(255,255,255,.35); }
+.btn--ghost { background: rgba(201,164,92,.04); }
+.filter { border-radius: var(--r-pill); border: 1px solid rgba(201,164,92,.14); padding: 11px 24px; }
+.filter.is-active { background: rgba(201,164,92,.1); }
+.icon-btn { background: rgba(255,255,255,.02); }
+
+/* ---------- Floating glass navigation ---------- */
+.nav { padding: 0; }
+.nav__inner { transition: padding .45s var(--ease), background .45s, border-color .45s, border-radius .45s, margin .45s, box-shadow .45s; border: 1px solid transparent; }
+.nav.is-scrolled { background: transparent; backdrop-filter: none; border-color: transparent; }
+.nav.is-scrolled .nav__inner {
+  margin-top: 12px; padding: 12px 28px; border-radius: var(--r-lg);
+  background: var(--glass); backdrop-filter: blur(20px) saturate(140%); -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-color: var(--glass-line); box-shadow: 0 18px 50px rgba(0,0,0,.45);
+}
+.nav__cart { background: rgba(255,255,255,.02); }
+.mobile-menu { border-radius: 0 0 var(--r-lg) var(--r-lg); margin: 0 3%; }
+
+/* ---------- Hero with live 3D watch ---------- */
+.hero__watch { width: min(480px, 92vw); aspect-ratio: 4 / 5; filter: none; animation: none; }
+.hero__watch.watch3d { cursor: grab; }
+.hero__watch.watch3d:active { cursor: grabbing; }
+.watch3d { position: relative; }
+.watch3d-canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; touch-action: pan-y; }
+.hero__tag { border-radius: var(--r-md); padding: 16px 24px; box-shadow: var(--shadow-lg); }
+.hero__ring--2 { background: radial-gradient(circle, rgba(201,164,92,.07), transparent 65%); }
+.hero__drag { position: absolute; bottom: 4%; left: 50%; transform: translateX(-50%); z-index: 3; font-family: var(--display); font-size: 10px; letter-spacing: .35em; text-transform: uppercase; color: var(--muted); white-space: nowrap; }
+
+/* ---------- Studio-render images ---------- */
+.watch--img { display: block; object-fit: contain; user-select: none; -webkit-user-drag: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%); }
+.watch--img.is-loading {
+  -webkit-mask-image: none; mask-image: none; border-radius: var(--r-md);
+  background: linear-gradient(100deg, rgba(201,164,92,.05) 20%, rgba(201,164,92,.14) 40%, rgba(201,164,92,.05) 60%) 0 0 / 220% 100%;
+  animation: shimmer 1.4s linear infinite; aspect-ratio: 4 / 5;
+}
+@keyframes shimmer { to { background-position: -220% 0; } }
+
+/* ---------- Product cards ---------- */
+.grid { gap: 28px; }
+.card {
+  border-radius: var(--r-lg); overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg, #17140f 0%, #0e0c09 100%);
+  border: 1px solid rgba(201,164,92,.12);
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset;
+}
+.card::before { /* gold hairline glow on hover */
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+  background: linear-gradient(140deg, rgba(232,207,148,.7), transparent 35%, transparent 65%, rgba(201,164,92,.5));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+  opacity: 0; transition: opacity .5s;
+}
+.card:hover::before { opacity: 1; }
+.card:hover { transform: translateY(-10px); box-shadow: 0 40px 80px rgba(0,0,0,.55), 0 0 60px rgba(201,164,92,.08); border-color: transparent; }
+.card__media {
+  height: 380px; margin: 10px 10px 0; border-radius: calc(var(--r-lg) - 8px);
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(232,207,148,.16), transparent 70%),
+    linear-gradient(180deg, #1d1912, #0f0d0a);
+}
+.card__media .watch { filter: none; position: relative; z-index: 1; transition: transform .8s var(--ease); }
+.card__media .watch--img { position: absolute; inset: 2% 4% 4%; width: 92%; height: 94%; object-fit: contain; }
+.card__media .watch--img.is-loading { inset: 15% 25%; width: 50%; height: 70%; }
+.card__media svg.watch { height: auto; width: 150px; }
+.card:hover .card__media .watch { transform: scale(1.06) translateY(-6px) rotate(0deg); }
+.card__pedestal { position: absolute; left: 50%; bottom: 7%; width: 56%; height: 22px; transform: translateX(-50%); border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0,0,0,.65), transparent 70%); filter: blur(4px); z-index: 0; }
+.card__badge { border-radius: var(--r-pill); top: 22px; left: 22px; padding: 7px 13px; background: rgba(74,20,32,.82); backdrop-filter: blur(8px); border: 1px solid rgba(232,207,148,.2); }
+.card__fav { top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; background: rgba(10,9,7,.55); backdrop-filter: blur(8px); border: 1px solid rgba(201,164,92,.2); font-size: 16px; }
+.card__quick {
+  z-index: 2; bottom: 18px; border: 1px solid rgba(232,207,148,.35); border-radius: var(--r-pill); padding: 9px 18px;
+  background: rgba(10,9,7,.6); backdrop-filter: blur(10px); color: var(--gold-light);
+}
+.card__body { padding: 22px 24px 24px; text-align: left; border-top: 0; }
+.card__line { color: var(--gold); opacity: .85; }
+.card__name { font-size: 26px; margin: 4px 0 2px; }
+.card__spec { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+.card__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; }
+.card__price { margin: 0; font-size: 15px; }
+.card__add {
+  margin: 0; display: inline-flex; align-items: center; gap: 8px; padding: 11px 16px; border-radius: var(--r-pill);
+  border: 1px solid rgba(201,164,92,.35); color: var(--gold-light); background: rgba(201,164,92,.06);
+}
+.card__add:hover { background: var(--gold-grad); color: #1a1407; border-color: transparent; }
+
+/* ---------- Sections ---------- */
+.feature__frame { border-radius: var(--r-xl); overflow: hidden; }
+.feature__frame::before { inset: 14px; border-radius: calc(var(--r-xl) - 12px); }
+.feature__watch { width: 74%; filter: none; }
+.feature__watch .watch--img { width: 100%; height: auto; }
+.pillar { border-radius: var(--r-lg); background: linear-gradient(180deg, #120f0b, #0b0a08); }
+.stats__grid { padding: 26px 0; gap: 18px; }
+.stat { border: 1px solid rgba(201,164,92,.12) !important; border-radius: var(--r-lg); background: linear-gradient(180deg, #12100c, #0b0a08); padding: 44px 20px; }
+.marquee { margin: 0 3%; border-radius: var(--r-pill); border: 1px solid var(--line); }
+.newsletter { border-radius: var(--r-pill); padding: 6px; background: rgba(0,0,0,.25); }
+.newsletter .btn { border-radius: var(--r-pill); }
+.boutique__inner { background: rgba(10,9,7,.35); border: 1px solid rgba(201,164,92,.14); border-radius: var(--r-xl); padding: 70px 50px; backdrop-filter: blur(6px); }
+.quotes__dots button { border-radius: var(--r-pill); }
+
+/* ---------- Drawer, modals, forms ---------- */
+.overlay { backdrop-filter: blur(8px); }
+.drawer { border-radius: var(--r-xl) 0 0 var(--r-xl); overflow: hidden; box-shadow: -30px 0 80px rgba(0,0,0,.5); }
+.citem__img { border-radius: var(--r-sm); overflow: hidden; background: radial-gradient(circle, rgba(201,164,92,.12), transparent 70%), var(--bg-3); }
+.citem__img .watch--img, .co-item__img .watch--img { width: 100%; height: 100%; object-fit: cover; -webkit-mask-image: none; mask-image: none; }
+.citem__img svg.watch { width: 44px; height: auto; }
+.qty { border-radius: var(--r-pill); overflow: hidden; }
+.modal__box { border-radius: var(--r-xl); box-shadow: var(--shadow-lg); border-color: rgba(201,164,92,.2); }
+.modal__visual { position: relative; min-height: 560px; padding: 0;
+  background: radial-gradient(ellipse 70% 55% at 50% 45%, rgba(232,207,148,.16), transparent 70%), linear-gradient(180deg, #1c1811, #0d0c09); }
+.modal__visual.watch3d { cursor: grab; }
+.modal__visual::after { content: "Drag to rotate"; position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%); font-family: var(--display); font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); pointer-events: none; }
+.modal__specs { border-radius: var(--r-md); border: 1px solid rgba(201,164,92,.14); padding: 4px 16px; background: rgba(0,0,0,.2); }
+.modal__specs li:last-child { border-bottom: 0; }
+.form input { border-radius: var(--r-sm); }
+.auth__tabs { border: 1px solid rgba(201,164,92,.2); border-radius: var(--r-pill); padding: 4px; gap: 4px; }
+.auth__tab { border-radius: var(--r-pill); border-bottom: 0; margin: 0; padding: 10px; }
+.auth__tab.is-active { background: var(--gold-grad); color: #1a1407; }
+.esewa { border-radius: var(--r-md); }
+.esewa__pill { border-radius: var(--r-xs); }
+.esewa__id { border-radius: var(--r-sm); }
+.esewa__copy { border-radius: var(--r-xs); }
+.co-item__img { border-radius: var(--r-sm); overflow: hidden; }
+.co-item__img svg.watch { width: 34px; height: auto; }
+.status { border-radius: var(--r-pill); }
+.toast { border-radius: var(--r-pill); box-shadow: var(--shadow-lg); backdrop-filter: blur(12px); background: rgba(26,23,16,.9); }
+.acc__orders { border-radius: var(--r-sm); }
+
+@media (max-width: 900px) {
+  .nav.is-scrolled .nav__inner { padding: 10px 18px; }
+  .card__media { height: 340px; }
+  .modal__visual { min-height: 420px; }
+  .stats__grid { gap: 12px; }
+  .boutique__inner { padding: 50px 24px; }
+}
+@media (max-width: 560px) {
+  .card__media { height: 400px; }
+  .drawer { border-radius: 0; }
+  .marquee { margin: 0; border-radius: 0; border-inline: 0; }
+}

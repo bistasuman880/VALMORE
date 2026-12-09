@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valmoré — Haute Horlogerie</title>
+  <meta name="description" content="Valmoré — royal timepieces, handcrafted since 1887." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/commerce.css" />
+  <link rel="stylesheet" href="css/refresh.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+
+  <!-- Announcement -->
+  <div class="announce">Complimentary insured delivery across Nepal · Pay securely with eSewa · Lifetime royal warranty</div>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <button class="nav__burger" id="burger" aria-label="Open menu"><span></span><span></span></button>
+      <nav class="nav__links nav__links--left">
+        <a href="#collection">Collection</a>
+        <a href="#heritage">Heritage</a>
+        <a href="#atelier">Atelier</a>
+      </nav>
+      <a href="#top" class="brand">
+        <svg class="brand__crest" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 28 L9 12 L15 20 L20 8 L25 20 L31 12 L34 28 Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M6 31 H34" stroke="currentColor" stroke-width="1.4"/>
+          <circle cx="20" cy="8" r="1.6" fill="currentColor"/><circle cx="9" cy="12" r="1.3" fill="currentColor"/><circle cx="31" cy="12" r="1.3" fill="currentColor"/>
+        </svg>
+        <span class="brand__name">VALMORÉ</span>
+        <span class="brand__sub">Haute Horlogerie · Est. 1887</span>
+      </a>
+      <nav class="nav__links nav__links--right">
+        <a href="#testimonials">Patrons</a>
+        <button class="nav__account" id="accountBtn" aria-label="Login or sign up">
+          <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span id="accountLabel">Login / Sign Up</span>
+        </button>
+        <button class="nav__cart" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 7h12l-1 13H7L6 7Z M9 7V5a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span class="nav__count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#collection">Collection</a>
+      <a href="#heritage">Heritage</a>
+      <a href="#atelier">Atelier</a>
+      <a href="#testimonials">Patrons</a>
+      <a href="#boutique">Boutique</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__glow"></div>
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow reveal">The Sovereign Collection · MMXXVI</p>
+          <h1 class="hero__title reveal">Time,<br/><em>worn like a crown.</em></h1>
+          <p class="hero__lead reveal">Hand-finished in our Geneva atelier by master horologers. Each Valmoré timepiece takes over four hundred hours to perfect — and a lifetime to pass on.</p>
+          <div class="hero__ctas reveal">
+            <a href="#collection" class="btn btn--gold">Discover the Collection</a>
+            <a href="#heritage" class="btn btn--ghost">Our Heritage</a>
+          </div>
+          <div class="hero__meta reveal">
+            <div><strong>138</strong><span>Years of mastery</span></div>
+            <div><strong>412</strong><span>Hours per piece</span></div>
+            <div><strong>18K</strong><span>Solid gold cases</span></div>
+          </div>
+        </div>
+        <div class="hero__visual">
+          <div class="hero__ring hero__ring--1"></div>
+          <div class="hero__ring hero__ring--2"></div>
+          <div class="hero__watch" id="heroWatch"></div>
+          <span class="hero__drag">✦ Drag to rotate ✦</span>
+          <div class="hero__tag">
+            <span>Sovereign Tourbillon</span>
+            <strong>Rs. 65,50,000</strong>
+          </div>
+        </div>
+      </div>
+      <a href="#collection" class="hero__scroll">Scroll<span></span></a>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>Swiss Made</span><i>✦</i><span>18K Rose Gold</span><i>✦</i><span>Sapphire Crystal</span><i>✦</i><span>Tourbillon</span><i>✦</i><span>Hand Engraved</span><i>✦</i><span>72-Hour Reserve</span><i>✦</i>
+        <span>Swiss Made</span><i>✦</i><span>18K Rose Gold</span><i>✦</i><span>Sapphire Crystal</span><i>✦</i><span>Tourbillon</span><i>✦</i><span>Hand Engraved</span><i>✦</i><span>72-Hour Reserve</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- Collection -->
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">The Royal Collection</p>
+          <h2 class="section__title">Masterpieces of the <em>Atelier</em></h2>
+          <div class="divider"><span></span><i>✦</i><span></span></div>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="filter is-active" data-filter="all">All Pieces</button>
+          <button class="filter" data-filter="men">For Him</button>
+          <button class="filter" data-filter="women">For Her</button>
+          <button class="filter" data-filter="limited">Limited Edition</button>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Feature / Heritage -->
+    <section class="feature" id="heritage">
+      <div class="container feature__grid">
+        <div class="feature__visual reveal">
+          <div class="feature__frame">
+            <div class="feature__watch" id="featureWatch"></div>
+          </div>
+          <div class="feature__badge">
+            <span>Since</span><strong>1887</strong>
+          </div>
+        </div>
+        <div class="feature__copy">
+          <p class="eyebrow reveal">Our Heritage</p>
+          <h2 class="section__title section__title--left reveal">A legacy forged for <em>royalty</em></h2>
+          <p class="reveal">In 1887, Maître Henri Valmoré presented his first pocket watch to a European court. Five generations later, our horologers still assemble every movement by hand, guided by the same uncompromising principle: a timepiece should outlive its owner.</p>
+          <ul class="feature__list reveal">
+            <li><i>✦</i><div><strong>In-house calibres</strong><span>Every movement designed, cut and finished in Geneva.</span></div></li>
+            <li><i>✦</i><div><strong>Guilloché by hand</strong><span>Dials engraved on century-old rose engines.</span></div></li>
+            <li><i>✦</i><div><strong>Numbered & certified</strong><span>Each piece carries its own signed certificate of origin.</span></div></li>
+          </ul>
+          <a href="#atelier" class="btn btn--ghost reveal">Enter the Atelier</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atelier stats -->
+    <section class="stats" id="atelier">
+      <div class="container stats__grid">
+        <div class="stat reveal"><strong data-count="412">0</strong><span>Hours of handcraft</span></div>
+        <div class="stat reveal"><strong data-count="286">0</strong><span>Components per calibre</span></div>
+        <div class="stat reveal"><strong data-count="72">0</strong><span>Hour power reserve</span></div>
+        <div class="stat reveal"><strong data-count="5">0</strong><span>Generations of masters</span></div>
+      </div>
+    </section>
+
+    <!-- Craft pillars -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">The Valmoré Promise</p>
+          <h2 class="section__title">Privileges of <em>Ownership</em></h2>
+          <div class="divider"><span></span><i>✦</i><span></span></div>
+        </div>
+        <div class="pillars">
+          <article class="pillar reveal">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18" fill="none" stroke="currentColor"/><path d="M24 12v12l8 5" fill="none" stroke="currentColor" stroke-linecap="round"/></svg></div>
+            <h3>Lifetime Warranty</h3>
+            <p>Every timepiece is guaranteed for life and serviced by our master horologers.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><path d="M8 18h32v20H8z M14 18V12h20v6" fill="none" stroke="currentColor"/><path d="M24 24v8" stroke="currentColor"/></svg></div>
+            <h3>White-Glove Delivery</h3>
+            <p>Insured, hand-delivered in our signature lacquered presentation box.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><path d="M10 34l4-18 6 8 4-12 4 12 6-8 4 18z" fill="none" stroke="currentColor"/><path d="M10 38h28" stroke="currentColor"/></svg></div>
+            <h3>Private Engraving</h3>
+            <p>Personalise the caseback with your crest, initials or a royal dedication.</p>
+          </article>
+          <article class="pillar reveal">
+            <div class="pillar__icon"><svg viewBox="0 0 48 48"><path d="M24 6l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="none" stroke="currentColor"/></svg></div>
+            <h3>Collector's Circle</h3>
+            <p>Priority access to limited editions and private salon evenings in Geneva.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Words from our Patrons</p>
+          <h2 class="section__title">Worn by <em>Connoisseurs</em></h2>
+          <div class="divider"><span></span><i>✦</i><span></span></div>
+        </div>
+        <div class="quotes" id="quotes">
+          <blockquote class="quote is-active">
+            <p>“The Sovereign Tourbillon is not merely a watch — it is an heirloom. My son will wear it one day, and his son after him.”</p>
+            <cite>— Alexander R., Collector, London</cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“The finishing on the Empress Moonphase rivals anything I've seen in thirty years of collecting. Simply breathtaking.”</p>
+            <cite>— Isabelle M., Private Collector, Paris</cite>
+          </blockquote>
+          <blockquote class="quote">
+            <p>“From the first consultation to the hand delivery, the experience felt truly royal. Valmoré understands luxury.”</p>
+            <cite>— Rahul K., Entrepreneur, Mumbai</cite>
+          </blockquote>
+        </div>
+        <div class="quotes__dots" id="quoteDots">
+          <button class="is-active" aria-label="Quote 1"></button><button aria-label="Quote 2"></button><button aria-label="Quote 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Boutique / newsletter -->
+    <section class="boutique" id="boutique">
+      <div class="container boutique__inner reveal">
+        <p class="eyebrow">The Private Salon</p>
+        <h2 class="section__title">Request a <em>private viewing</em></h2>
+        <p>Join the Collector's Circle for early access to limited editions and invitations to our boutique evenings.</p>
+        <form class="newsletter" id="newsletter">
+          <input type="email" placeholder="Your email address" required aria-label="Email address" />
+          <button class="btn btn--gold" type="submit">Join the Circle</button>
+        </form>
+        <div class="boutique__cities">
+          <span>Genève</span><i>✦</i><span>Paris</span><i>✦</i><span>London</span><i>✦</i><span>Dubai</span><i>✦</i><span>Mumbai</span><i>✦</i><span>Tokyo</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <div class="brand brand--footer"><span class="brand__name">VALMORÉ</span><span class="brand__sub">Haute Horlogerie · Est. 1887</span></div>
+        <p class="footer__about">Royal timepieces, handcrafted in Geneva for those who measure life in legacies.</p>
+      </div>
+      <div><h4>Collections</h4><a href="#collection">Sovereign</a><a href="#collection">Empress</a><a href="#collection">Admiral</a><a href="#collection">Limited Editions</a></div>
+      <div><h4>Maison</h4><a href="#heritage">Heritage</a><a href="#atelier">Atelier</a><a href="#boutique">Boutiques</a><a href="#testimonials">Patrons</a></div>
+      <div><h4>Services</h4><a href="#">Care & Servicing</a><a href="#">Warranty</a><a href="#">Engraving</a><a href="#">Contact Concierge</a></div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© 2026 Valmoré Haute Horlogerie. All rights reserved.</span>
+      <span>Crafted with ✦ for the hackathon</span>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart">
+    <div class="drawer__head">
+      <h3>Your Selection</h3>
+      <button class="icon-btn" id="closeCart" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot">
+      <div class="drawer__row"><span>Subtotal</span><strong id="cartTotal">Rs. 0</strong></div>
+      <p class="drawer__note">Pay with eSewa · Free insured delivery across Nepal & presentation box included.</p>
+      <button class="btn btn--gold btn--block" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Quick view modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__box">
+      <button class="icon-btn modal__close" id="closeModal" aria-label="Close">✕</button>
+      <div class="modal__grid">
+        <div class="modal__visual" id="modalVisual"></div>
+        <div class="modal__info">
+          <p class="eyebrow" id="modalTag"></p>
+          <h3 id="modalName"></h3>
+          <p class="modal__price" id="modalPrice"></p>
+          <p class="modal__desc" id="modalDesc"></p>
+          <ul class="modal__specs" id="modalSpecs"></ul>
+          <button class="btn btn--gold btn--block" id="modalAdd">Add to Selection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login / Sign up modal -->
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal__box modal__box--narrow">
+      <button class="icon-btn modal__close" data-close aria-label="Close">✕</button>
+      <div class="auth">
+        <div class="auth__crest">✦</div>
+        <p class="eyebrow" id="authEyebrow">Welcome to the Maison</p>
+        <div class="auth__tabs">
+          <button class="auth__tab is-active" data-tab="login">Login</button>
+          <button class="auth__tab" data-tab="signup">Sign Up</button>
+        </div>
+        <form class="form" id="loginForm">
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Password<input type="password" name="password" required autocomplete="current-password" /></label>
+          <p class="form__error" data-error></p>
+          <button class="btn btn--gold btn--block" type="submit">Login</button>
+          <p class="form__switch">New to Valmoré? <button type="button" data-tab="signup">Create an account</button></p>
+        </form>
+        <form class="form" id="signupForm" hidden>
+          <label>Full name<input type="text" name="name" required autocomplete="name" /></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" /></label>
+          <label>Phone<input type="tel" name="phone" placeholder="98XXXXXXXX" autocomplete="tel" /></label>
+          <label>Password<input type="password" name="password" required minlength="6" autocomplete="new-password" /></label>
+          <p class="form__error" data-error></p>
+          <button class="btn btn--gold btn--block" type="submit">Create Account</button>
+          <p class="form__switch">Already a patron? <button type="button" data-tab="login">Login</button></p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Account modal -->
+  <div class="modal" id="accountModal" aria-hidden="true">
+    <div class="modal__box modal__box--narrow">
+      <button class="icon-btn modal__close" data-close aria-label="Close">✕</button>
+      <div class="auth">
+        <div class="auth__crest">✦</div>
+        <p class="eyebrow">My Account</p>
+        <h3 class="auth__name" id="accName"></h3>
+        <p class="auth__email" id="accEmail"></p>
+        <h4 class="acc__title">My Orders</h4>
+        <div class="acc__orders" id="accOrders"></div>
+        <button class="btn btn--ghost btn--block" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout modal -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal__box modal__box--wide">
+      <button class="icon-btn modal__close" data-close aria-label="Close">✕</button>
+      <form class="checkout" id="checkoutForm">
+        <div class="checkout__form">
+          <p class="eyebrow">Secure Checkout</p>
+          <h3 class="checkout__title">Delivery Details</h3>
+          <div class="form form--grid">
+            <label>Full name<input type="text" name="name" required /></label>
+            <label>Phone<input type="tel" name="phone" required placeholder="98XXXXXXXX" /></label>
+            <label class="span-2">Address<input type="text" name="address" required placeholder="Street, tole, ward no." /></label>
+            <label>City<input type="text" name="city" required placeholder="Kathmandu" /></label>
+            <label>Note (optional)<input type="text" name="note" placeholder="Gift wrap, engraving…" /></label>
+          </div>
+
+          <h3 class="checkout__title">Payment via eSewa</h3>
+          <div class="esewa">
+            <div class="esewa__head">
+              <span class="esewa__pill">eSewa</span>
+              <span>Digital wallet payment</span>
+            </div>
+            <ol class="esewa__steps">
+              <li>Open your <b>eSewa</b> app and choose <b>Send Money</b>.</li>
+              <li>Send to eSewa ID
+                <span class="esewa__id"><strong id="esewaId">9815304368</strong>
+                <button type="button" class="esewa__copy" id="copyEsewa">Copy</button></span></li>
+              <li>Amount: <strong class="gold" id="esewaAmount">Rs. 0</strong> · Remarks: <b>Valmoré order</b></li>
+              <li>Enter your eSewa ID and the <b>transaction code</b> below.</li>
+            </ol>
+            <div class="form form--grid">
+              <label>Your eSewa ID<input type="text" name="payerEsewa" required placeholder="98XXXXXXXX" /></label>
+              <label>Transaction code<input type="text" name="esewaTxn" required placeholder="e.g. 0A1B2C3" /></label>
+            </div>
+          </div>
+          <p class="form__error" data-error></p>
+        </div>
+
+        <aside class="checkout__summary">
+          <h3 class="checkout__title">Your Order</h3>
+          <div id="checkoutItems"></div>
+          <div class="drawer__row checkout__total"><span>Total</span><strong id="checkoutTotal">Rs. 0</strong></div>
+          <p class="drawer__note">Your order is confirmed once we verify the eSewa payment. You'll be notified by email.</p>
+          <button class="btn btn--gold btn--block" type="submit" id="placeOrderBtn">Confirm Order</button>
+        </aside>
+      </form>
+
+      <div class="success" id="orderSuccess" hidden>
+        <div class="success__seal">✦</div>
+        <p class="eyebrow">Order Received</p>
+        <h3>Thank you for your order</h3>
+        <p class="success__no">Order <strong id="successNo"></strong></p>
+        <p class="success__text">We are verifying your eSewa payment of <strong class="gold" id="successTotal"></strong>.
+          Our concierge will contact you shortly to arrange white-glove delivery.</p>
+        <button class="btn btn--ghost" data-close>Continue Browsing</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+  <script type="module" src="js/shop3d.js"></script>
+</body>
+</html>

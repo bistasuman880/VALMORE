@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valmoré — Haute Horlogerie</title>
+  <meta name="description" content="Enter the world of Valmoré — royal timepieces, handcrafted since 1887." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/intro.css" />
+  <script type="importmap">
+    { "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="vignette"></div>
+
+  <!-- Loader -->
+  <div class="loader" id="loader">
+    <div class="loader__ring"></div>
+    <p>Preparing the atelier</p>
+  </div>
+
+  <!-- Overlay UI -->
+  <header class="top">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M6 28 L9 12 L15 20 L20 8 L25 20 L31 12 L34 28 Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 31 H34" stroke="currentColor" stroke-width="1.4"/></svg>
+      <span>VALMORÉ</span>
+    </div>
+    <div class="clock"><span>Kathmandu</span><strong id="clock">--:--:--</strong></div>
+  </header>
+
+  <main class="intro">
+    <p class="intro__eyebrow">Haute Horlogerie · Since 1887</p>
+    <h1 class="intro__title">The Art of<br/><em>Royal Time</em></h1>
+    <p class="intro__lead">Four hundred hours of mastery in every piece. Step inside the maison where time is crafted, not kept.</p>
+    <button class="enter" id="enterBtn">
+      <span class="enter__text">Enter Now</span>
+      <span class="enter__ring"></span>
+    </button>
+  </main>
+
+  <footer class="bottom">
+    <span>✦ Drag to explore the timepiece ✦</span>
+  </footer>
+
+  <div class="curtain" id="curtain"></div>
+
+  <script src="js/products.js"></script>
+  <script type="module" src="js/intro.js"></script>
+</body>
+</html>

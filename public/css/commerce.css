@@ -1,0 +1,108 @@
+/* ============================================================
+   VALMORÉ — accounts, checkout & eSewa payment styles
+   ============================================================ */
+[hidden] { display: none !important; }
+.gold { color: var(--gold); }
+
+/* Nav account button */
+.nav__account {
+  display: inline-flex; align-items: center; gap: 9px; height: 40px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 20px; color: var(--ivory);
+  font-family: var(--display); font-size: 11px; letter-spacing: .18em; text-transform: uppercase;
+  transition: border-color .3s, color .3s; white-space: nowrap;
+}
+.nav__account:hover { border-color: var(--gold); color: var(--gold); }
+.nav__account.is-in { border-color: var(--gold); color: var(--gold); }
+.nav__links--right { gap: 22px; }
+
+/* Modal sizes */
+.modal__box--narrow { width: min(460px, 100%); }
+.modal__box--wide { width: min(1080px, 100%); }
+
+/* Forms */
+.form { display: grid; gap: 16px; }
+.form--grid { grid-template-columns: 1fr 1fr; }
+.form .span-2 { grid-column: span 2; }
+.form label { display: grid; gap: 7px; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); font-family: var(--display); }
+.form input {
+  background: var(--bg); border: 1px solid rgba(201,164,92,.25); color: var(--ivory);
+  padding: 13px 15px; font: 400 15px var(--sans); letter-spacing: 0; text-transform: none; outline: none; transition: border-color .3s, box-shadow .3s; width: 100%;
+}
+.form input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(201,164,92,.12); }
+.form input::placeholder { color: #5f584b; }
+.form__error { color: #e58a8a; font-size: 13px; min-height: 0; }
+.form__error:empty { display: none; }
+.form__switch { text-align: center; font-size: 13px; color: var(--muted); }
+.form__switch button { color: var(--gold); border-bottom: 1px solid var(--gold); }
+.btn[disabled] { opacity: .6; pointer-events: none; }
+
+/* Auth */
+.auth { padding: 50px 40px 40px; text-align: center; }
+.auth__crest { width: 56px; height: 56px; margin: 0 auto 16px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--gold); font-size: 20px; }
+.auth__tabs { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); margin-bottom: 26px; }
+.auth__tab { padding: 12px; font-family: var(--display); font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; transition: all .3s; }
+.auth__tab.is-active { color: var(--gold); border-color: var(--gold); }
+.auth .form { text-align: left; }
+.auth__name { font-family: var(--serif); font-weight: 400; font-size: 32px; }
+.auth__email { color: var(--muted); font-size: 14px; margin-bottom: 26px; }
+.acc__title { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--gold); text-align: left; margin-bottom: 10px; }
+.acc__orders { text-align: left; max-height: 260px; overflow-y: auto; margin-bottom: 24px; border-top: 1px solid var(--line); }
+.acc__order { padding: 12px 0; border-bottom: 1px solid rgba(201,164,92,.1); font-size: 13px; }
+.acc__order-top { display: flex; justify-content: space-between; gap: 10px; }
+.acc__order-top strong { font-family: var(--display); font-weight: 500; letter-spacing: .05em; }
+.acc__order small { color: var(--muted); }
+.acc__empty { color: var(--muted); font-size: 14px; padding: 16px 0; }
+.status { display: inline-block; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; padding: 3px 8px; border: 1px solid currentColor; white-space: nowrap; }
+.status--pending { color: #e6b964; }
+.status--confirmed { color: #7fcf9a; }
+.status--shipped { color: #8fb3ff; }
+.status--delivered { color: #b7e4c7; }
+.status--cancelled { color: #e58a8a; }
+
+/* Checkout */
+.checkout { display: grid; grid-template-columns: 1.45fr 1fr; }
+.checkout__form { padding: 46px 42px; }
+.checkout__summary { padding: 46px 36px; background: var(--bg-3); border-left: 1px solid var(--line); display: flex; flex-direction: column; }
+.checkout__title { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 4px 0 20px; }
+.checkout__form .checkout__title:not(:first-of-type) { margin-top: 34px; }
+#checkoutItems { flex: 1; margin-bottom: 16px; }
+.checkout__total { padding-top: 16px; border-top: 1px solid var(--line); }
+.co-item { display: grid; grid-template-columns: 54px 1fr auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(201,164,92,.1); }
+.co-item .watch { width: 34px; }
+.co-item__img { width: 54px; height: 64px; background: var(--bg); display: grid; place-items: center; }
+.co-item__name { font-family: var(--serif); font-size: 18px; line-height: 1.2; }
+.co-item small { color: var(--muted); }
+.co-item__price { font-family: var(--display); font-size: 13px; color: var(--gold); }
+
+/* eSewa card */
+.esewa { border: 1px solid rgba(96,187,70,.35); background: linear-gradient(180deg, rgba(96,187,70,.07), transparent 60%); padding: 22px; }
+.esewa__head { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 13px; color: var(--muted); }
+.esewa__pill { background: #60bb46; color: #fff; font: 700 14px var(--sans); padding: 5px 12px; border-radius: 4px; letter-spacing: .02em; }
+.esewa__steps { margin: 0 0 20px 18px; display: grid; gap: 10px; font-size: 14px; }
+.esewa__steps li::marker { color: #60bb46; font-weight: 600; }
+.esewa__id { display: inline-flex; align-items: center; gap: 10px; margin-left: 6px; padding: 4px 6px 4px 12px; border: 1px dashed rgba(96,187,70,.6); background: rgba(0,0,0,.25); }
+.esewa__id strong { font-family: var(--display); letter-spacing: .12em; font-size: 16px; color: #8fdc78; }
+.esewa__copy { font-size: 10px; letter-spacing: .15em; text-transform: uppercase; background: #60bb46; color: #fff; padding: 5px 10px; }
+
+/* Success */
+.success { padding: 80px 40px; text-align: center; max-width: 620px; margin: 0 auto; }
+.success__seal { width: 90px; height: 90px; margin: 0 auto 26px; border-radius: 50%; background: var(--gold-grad); color: #1a1407; display: grid; place-items: center; font-size: 34px; box-shadow: 0 0 50px rgba(201,164,92,.3); animation: pulse 2.4s ease-in-out infinite; }
+.success h3 { font-family: var(--serif); font-weight: 300; font-size: 44px; margin-bottom: 10px; }
+.success__no { font-family: var(--display); letter-spacing: .1em; margin-bottom: 18px; }
+.success__no strong { color: var(--gold); }
+.success__text { color: var(--muted); margin-bottom: 34px; }
+
+@media (max-width: 900px) {
+  .nav__account { padding: 0; width: 40px; justify-content: center; border-radius: 50%; }
+  .nav__account span { display: none; }
+  .nav__links--right { display: flex !important; gap: 10px; }
+  .checkout { grid-template-columns: 1fr; }
+  .checkout__summary { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .form--grid { grid-template-columns: 1fr; }
+  .form .span-2 { grid-column: auto; }
+  .checkout__form, .checkout__summary { padding: 34px 22px; }
+  .auth { padding: 46px 22px 30px; }
+  .esewa__id { margin: 6px 0 0; }
+}
